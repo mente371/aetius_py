@@ -31,8 +31,8 @@ class Quote(BaseModel):
     # Change
     varj = Column(Float, default=0, nullable=False)  # Daily change %
     
-    # Relationships
-    value = relationship('Value', foreign_keys=[value_id], backref='quotes')
+    # Relationships - use back_populates to link with Value.quotes
+    value = relationship('Value', foreign_keys=[value_id], back_populates='quotes')
     
     def __repr__(self):
         return f"<Quote(code='{self.code}', date='{self.date}', cours={self.cours})>"
