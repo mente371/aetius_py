@@ -14,8 +14,8 @@ class ProtoSynPort(BaseModel):
     """
     __tablename__ = 'proto_syn_port'
     
-    # Foreign key to BaseModel's id for joined table inheritance
-    id = Column(Integer, ForeignKey('proto_syn_port.id'), primary_key=True)
+    # Foreign key to parent BaseModel table for joined table inheritance
+    id = Column(Integer, primary_key=True)
     
     # Inheritance type discriminator
     type = Column(String(50), nullable=False)
