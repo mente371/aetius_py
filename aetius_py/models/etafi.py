@@ -170,8 +170,8 @@ class Etafi(BaseModel):
     rest_rans1 = Column(Float, nullable=True)       # Transient result
     tc = Column(Float, nullable=True)               # (transient)
     
-    # Relationships
-    value = relationship('Value', foreign_keys=[value_id], backref='etafis')
+    # Relationships - viewonly=True to avoid backref conflict with Value.etafis
+    value = relationship('Value', foreign_keys=[value_id], viewonly=True)
     
     def __repr__(self):
         return f"<Etafi(type='{self.type}', fy='{self.nom_fy}', eps={self.eps})>"
