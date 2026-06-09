@@ -87,7 +87,7 @@ class Value(BaseModel):
     
     # ==================== Relationships ====================
     etafis = relationship('Etafi', foreign_keys='Etafi.value_id', cascade='all, delete-orphan', backref='value_main')
-    quote = relationship('Quote', uselist=False, foreign_keys='Quote.value_id', cascade='all, delete-orphan', backref='value_quote')
+    quotes = relationship('Quote', foreign_keys='Quote.value_id', cascade='all, delete-orphan', back_populates='value')
     
     def __repr__(self):
         return f"<Value(code='{self.code}', nom='{self.nom}', cours={self.cours})>"
