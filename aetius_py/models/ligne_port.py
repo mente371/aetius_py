@@ -1,7 +1,7 @@
 """
 LignePort model - Individual portfolio line item
 """
-from sqlalchemy import Column, String, Float
+from sqlalchemy import Column, String, Float, Integer, ForeignKey
 from .proto_syn_port import ProtoSynPort
 
 
@@ -11,6 +11,10 @@ class LignePort(ProtoSynPort):
     Represents a specific holding with its performance metrics.
     """
     __tablename__ = 'ligne_port'
+    
+    # Foreign key to parent table
+    id = Column(Integer, ForeignKey('proto_syn_port.id'), primary_key=True)
+    
     __mapper_args__ = {
         'polymorphic_identity': 'ligne_port'
     }
