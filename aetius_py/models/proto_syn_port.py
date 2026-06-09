@@ -2,7 +2,7 @@
 ProtoSynPort model - Base class for portfolio lines
 """
 from datetime import datetime
-from sqlalchemy import Column, String, Float, Date
+from sqlalchemy import Column, String, Float, Date, Integer, ForeignKey
 from .base import BaseModel
 
 
@@ -10,11 +10,15 @@ class ProtoSynPort(BaseModel):
     """
     Base/parent class for portfolio positions.
     Contains common fields for both individual securities and synthetic portfolios.
+    Uses joined table inheritance.
     """
     __tablename__ = 'proto_syn_port'
     
+    # Foreign key to BaseModel's id for joined table inheritance
+    id = Column(Integer, ForeignKey('proto_syn_port.id'), primary_key=True)
+    
     # Inheritance type discriminator
-    type = Column(String(50))
+    type = Column(String(50), nullable=False)
     __mapper_args__ = {
         'polymorphic_on': type,
         'polymorphic_identity': 'proto_syn_port'
