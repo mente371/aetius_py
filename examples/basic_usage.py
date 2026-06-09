@@ -6,23 +6,24 @@ Demonstrates creating and querying financial data
 
 import os
 from datetime import datetime, date
-from aetius_py import init_database, get_session
+from aetius_py.database import init_database, get_session
 from aetius_py.models import (
     Value, Etafi, Mouvement, Compte, Devise, Pays,
     Indice, Quote, LignePort, FixingGold
 )
 
 # Set up database
-DB_PATH = 'aetius_example.db'
+DB_FILE = 'aetius_example.db'
+DB_URL = f'sqlite:///{os.path.abspath(DB_FILE)}'
 
 # Remove old database if it exists (for clean start)
-if os.path.exists(DB_PATH):
-    os.remove(DB_PATH)
-    print(f"Cleared existing database: {DB_PATH}")
+if os.path.exists(DB_FILE):
+    os.remove(DB_FILE)
+    print(f"Cleared existing database: {DB_FILE}")
 
-# Initialize database
-init_database(DB_PATH)
-print(f"✓ Database initialized at: {DB_PATH}\n")
+# Initialize database with proper SQLite URL format
+init_database(db_url=DB_URL)
+print(f"✓ Database initialized at: {DB_URL}\n")
 
 # Get a session
 session = get_session()
@@ -332,7 +333,7 @@ try:
     print("\n" + "=" * 60)
     print("✅ Basic Usage Example Completed Successfully!")
     print("=" * 60)
-    print(f"\nDatabase: {DB_PATH}")
+    print(f"\nDatabase: {DB_FILE}")
     print(f"Total records: Values={len(values)}, Transactions={len(transactions)}, Quotes={len(quotes)}")
 
 except Exception as e:
